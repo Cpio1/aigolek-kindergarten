@@ -13,6 +13,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { withBasePath } from "./basePath";
 
 export type SiteImage = {
   src: string;
@@ -120,7 +121,7 @@ function toImage(file: string): SiteImage | null {
     const size = readSize(fs.readFileSync(path.join(IMAGES_DIR, file)));
     const name = file.replace(EXT_RE, "");
     return {
-      src: `/images/${encodeURIComponent(file)}`,
+      src: withBasePath(`/images/${encodeURIComponent(file)}`),
       width: size?.width || 1200,
       height: size?.height || 900,
       name,

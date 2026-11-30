@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Nunito } from "next/font/google";
 import "./globals.css";
 import { getSiteImages } from "@/lib/images";
+import { withBasePath } from "@/lib/basePath";
 
 const nunito = Nunito({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
@@ -29,17 +30,17 @@ export function generateMetadata(): Metadata {
     description: DESCRIPTION,
     applicationName: "«Айгөлек» балабақшасы",
     keywords: ["Айгөлек", "балабақша", "Өжет", "балабақша Өжет", "қазақ тілді балабақша", "робототехника", "логопед"],
-    alternates: { canonical: "/" },
+    alternates: { canonical: withBasePath("/") },
     icons: logo
       ? { icon: [{ url: logo.src }], apple: [{ url: logo.src }] }
-      : { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
+      : { icon: [{ url: withBasePath("/favicon.svg"), type: "image/svg+xml" }] },
     openGraph: {
       type: "website",
       locale: "kk_KZ",
       siteName: "«Айгөлек» балабақшасы",
       title: TITLE,
       description: DESCRIPTION,
-      url: "/",
+      url: withBasePath("/"),
       images: ogImage ? [{ url: ogImage.src, width: ogImage.width, height: ogImage.height, alt: "«Айгөлек» балабақшасы" }] : undefined,
     },
     twitter: {

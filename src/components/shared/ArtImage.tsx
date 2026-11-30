@@ -28,7 +28,8 @@ export function ArtImage({ image, alt, media, sizes, className, style }: ArtImag
   });
   return (
     <picture>
-      <source media={media} srcSet={props.srcSet} sizes={sizes} />
+      {/* images.unoptimized кезінде srcSet болмайды — src қолданылады */}
+      <source media={media} srcSet={props.srcSet ?? props.src} sizes={sizes} />
       <img
         src={BLANK}
         alt={alt}
